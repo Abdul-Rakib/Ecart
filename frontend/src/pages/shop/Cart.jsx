@@ -8,7 +8,7 @@ import CartSummary from '../../components/cart/CartSummary';
 export default function Cart() {
     const navigate = useNavigate();
     const { isLoggedIn } = useContext(GlobalContext);
-    const { cart, loading, clearCart } = useCart();
+    const { cart, loading, clearCart, updateCartItem, removeFromCart } = useCart();
 
     if (!isLoggedIn) {
         return (
@@ -116,7 +116,13 @@ export default function Cart() {
                         {/* Cart Items */}
                         <div className="lg:col-span-2 space-y-3 sm:space-y-4">
                             {cart.items.map((item) => (
-                                <CartItem key={item._id} item={item} />
+                                <CartItem
+                                    key={item._id}
+                                    item={item}
+                                    onUpdate={updateCartItem}
+                                    onRemove={removeFromCart}
+                                    loading={loading}
+                                />
                             ))}
                         </div>
 

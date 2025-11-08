@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCheckout } from '../../hooks/useCheckout';
 
 export default function CheckoutForm({ cart, onSuccess }) {
+    const navigate = useNavigate();
     const { checkout, loading } = useCheckout();
     const [formData, setFormData] = useState({
         name: '',
@@ -49,9 +51,25 @@ export default function CheckoutForm({ cart, onSuccess }) {
             return;
         }
 
-        const success = await checkout(formData.name, formData.email);
-        if (success) {
-            onSuccess();
+        const result = await checkout(formData.name, formData.email);
+        if (result.success) {
+            // Navigate to success page with order data
+            navigate('/order-success', {
+                state: {
+                    success: true,
+                    orderData: result.data
+                }
+            });
+        } else {
+            // Navigate to success page with error
+            navigate('/order-success', {
+                state: {
+                    success: false,
+                    orderData: {
+                        message: result.error
+                    }
+                }
+            });
         }
     };
 
@@ -141,8 +159,8 @@ export default function CheckoutForm({ cart, onSuccess }) {
                 type="submit"
                 disabled={loading}
                 className={`w-full py-3 rounded-lg font-semibold transition-colors ${loading
-                        ? 'bg-gray-400 text-white cursor-wait'
-                        : 'bg-[#229799] text-white hover:bg-[#1a7678]'
+                    ? 'bg-gray-400 text-white cursor-wait'
+                    : 'bg-[#229799] text-white hover:bg-[#1a7678]'
                     }`}
             >
                 {loading ? 'Processing...' : 'Place Order'}

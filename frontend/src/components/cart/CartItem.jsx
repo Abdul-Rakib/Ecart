@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useCart } from '../../hooks/useCart';
 
-export default function CartItem({ item }) {
-    const { updateCartItem, removeFromCart, loading } = useCart();
+export default function CartItem({ item, onUpdate, onRemove, loading }) {
     const [localQuantity, setLocalQuantity] = useState(item.quantity);
 
     // Sync local quantity with item.quantity when it changes
@@ -14,7 +12,7 @@ export default function CartItem({ item }) {
         if (newQuantity < 1) return;
 
         setLocalQuantity(newQuantity); // Optimistic update
-        const success = await updateCartItem(item._id, newQuantity);
+        const success = await onUpdate(item._id, newQuantity);
 
         if (!success) {
             // Revert on failure
@@ -23,7 +21,7 @@ export default function CartItem({ item }) {
     };
 
     const handleRemove = async () => {
-        await removeFromCart(item._id);
+        await onRemove(item._id);
     };
 
     if (!item.productId) {

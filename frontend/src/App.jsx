@@ -13,6 +13,8 @@ import Profile from './pages/dashboard/profile';
 import Products from './pages/shop/Products';
 import Cart from './pages/shop/Cart';
 import Checkout from './pages/shop/Checkout';
+import OrderSuccess from './pages/shop/OrderSuccess';
+import Orders from './pages/shop/Orders';
 import PrivacyPolicy from './pages/footer/privacyPolicy';
 import TermsConditions from './pages/footer/termsConditions';
 import RefundPolicy from './pages/footer/refundPolicy';
@@ -47,10 +49,12 @@ export default function App() {
 
         <Route path="/products" element={<Products />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/order-success" element={<OrderSuccess />} />
 
         <Route element={<ProtectedRoute> <Outlet /> </ProtectedRoute>}>
           <Route path="/profile" element={<Profile />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/orders" element={<Orders />} />
         </Route>
 
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

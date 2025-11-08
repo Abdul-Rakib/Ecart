@@ -12,7 +12,7 @@ const BottomBar = () => {
     },
     {
       icon: <FaShoppingBag className="text-xl" />,
-      label: 'Order Again',
+      label: 'My Orders',
       link: '/orders',
       active: location.pathname === '/orders'
     },

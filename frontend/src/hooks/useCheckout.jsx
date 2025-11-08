@@ -11,7 +11,7 @@ export const useCheckout = () => {
     const checkout = async (customerName, customerEmail) => {
         if (!customerName || !customerEmail) {
             toast.error('Please provide your name and email');
-            return false;
+            return { success: false, error: 'Missing information' };
         }
 
         setLoading(true);
@@ -26,18 +26,18 @@ export const useCheckout = () => {
             if (response.data.success) {
                 setOrderReceipt(response.data.data);
                 toast.success('Order placed successfully!');
-                return true;
+                return { success: true, data: response.data.data };
             } else {
                 toast.error(response.data.msg || 'Checkout failed');
                 setError(response.data.msg);
-                return false;
+                return { success: false, error: response.data.msg };
             }
         } catch (err) {
             const msg = err.response?.data?.msg || 'Error during checkout';
             toast.error(msg);
             setError(msg);
             console.error('Error during checkout:', err);
-            return false;
+            return { success: false, error: msg };
         } finally {
             setLoading(false);
         }

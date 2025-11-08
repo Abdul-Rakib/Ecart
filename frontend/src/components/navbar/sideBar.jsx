@@ -16,7 +16,8 @@ import {
   FaBars,
   FaArrowLeft,
   FaPhoneAlt,
-  FaHeadset
+  FaHeadset,
+  FaBoxOpen
 } from 'react-icons/fa';
 import { GlobalContext } from '../../context/globalContext';
 import { useAuth } from '../../hooks/useAuth';
@@ -36,6 +37,7 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
     { label: 'Login', icon: FaSignInAlt, to: '/login', visible: !isLoggedIn },
     { label: 'Create Account', icon: FaUserPlus, to: '/register', visible: !isLoggedIn },
     { label: 'Dashboard', icon: FaChartLine, to: '/profile', visible: isLoggedIn },
+    { label: 'My Orders', icon: FaBoxOpen, to: '/orders', visible: isLoggedIn },
     { label: 'Privacy Policy', icon: FaShieldAlt, to: '/privacypage', visible: true },
     {
       label: 'Sign Out', icon: FaSignOutAlt, onClick: () => {
